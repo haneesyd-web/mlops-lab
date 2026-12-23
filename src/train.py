@@ -6,7 +6,7 @@ import joblib
 import pandas as pd
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, precision_score, recall_score
+from sklearn.metrics import accuracy_score, f1_score,precision_score, recall_score
 
 
 def train(data_dir="data/processed", n_estimators=100):
@@ -46,6 +46,7 @@ def train(data_dir="data/processed", n_estimators=100):
             recall_score(y_te, pred, zero_division=0),
             4,
         ),
+        "f1": round(f1_score(y_te, pred), 4),
     }
 
 
