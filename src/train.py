@@ -6,7 +6,7 @@ import joblib
 import pandas as pd
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, f1_score,precision_score, recall_score
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
 
 
 def train(data_dir="data/processed", n_estimators=100):
@@ -38,7 +38,7 @@ def train(data_dir="data/processed", n_estimators=100):
 
     return model, {
         "accuracy": round(accuracy_score(y_te, pred), 4),
-        "precision": round(
+                "precision": round(
             precision_score(y_te, pred, zero_division=0),
             4,
         ),
@@ -46,9 +46,12 @@ def train(data_dir="data/processed", n_estimators=100):
             recall_score(y_te, pred, zero_division=0),
             4,
         ),
+        "roc_auc": round(roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]), 4),
         # F1 = balance between precision and recall
         "f1": round(f1_score(y_te, pred), 4),
     }
+    
+    
 
 
 def main():
